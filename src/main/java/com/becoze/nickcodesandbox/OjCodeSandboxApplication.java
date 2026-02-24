@@ -1,4 +1,4 @@
-package com.becoze.nickcode.ojcodesandbox;
+package com.becoze.nickcodesandbox;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
