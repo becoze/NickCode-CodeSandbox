@@ -11,4 +11,5 @@ public class ProcessExecuteMessage {
     private String message;
     private String errorMessage;
     private long time;
+    private long memory;
 }
