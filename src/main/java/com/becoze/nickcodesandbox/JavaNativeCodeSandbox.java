@@ -10,6 +10,8 @@ import com.becoze.nickcodesandbox.model.ExecuteCodeRequest;
 import com.becoze.nickcodesandbox.model.ExecuteCodeResponse;
 import com.becoze.nickcodesandbox.model.JudgeInfo;
 import com.becoze.nickcodesandbox.model.ProcessExecuteMessage;
+import com.becoze.nickcodesandbox.security.DefaultSecurityManager;
+import com.becoze.nickcodesandbox.security.DenySecurityManager;
 import com.becoze.nickcodesandbox.utils.ProcessUtils;
 
 import java.io.File;
@@ -23,6 +25,8 @@ public class JavaNativeCodeSandbox implements CodeSandbox {
 
     private static final String GLOBAL_CODE_DIR = "tempCode";
     private static final String GLOBAL_JAVA_CLASS_NAME = "Main.java";
+    private static final String SECURITY_MANAGER_PATH = "src/main/resources/security";
+    private static final String SECURITY_MANAGER_CLASS_NAME = "MySecurityManager";
 
     private static final long TIME_OUT = 6000L;
     private static final String MAX_MEMORY = "256m";
@@ -38,7 +42,7 @@ public class JavaNativeCodeSandbox implements CodeSandbox {
         JavaNativeCodeSandbox javaNativeCodeSandbox = new JavaNativeCodeSandbox();
         ExecuteCodeRequest executeCodeRequest = new ExecuteCodeRequest();
         executeCodeRequest.setInputList(Arrays.asList("1 2", "3 4"));
-        String code = ResourceUtil.readStr("testResources/dangerCodeRead/Main.java", StandardCharsets.UTF_8);
+        String code = ResourceUtil.readStr("testResources/okCode/Main.java", StandardCharsets.UTF_8);
 //        String code = ResourceUtil.readStr("testResources/Main.java", StandardCharsets.UTF_8);
         executeCodeRequest.setCode(code);
         executeCodeRequest.setLanguage("java");
@@ -54,6 +58,7 @@ public class JavaNativeCodeSandbox implements CodeSandbox {
      */
     @Override
     public ExecuteCodeResponse executeCode(ExecuteCodeRequest executeCodeRequest) {
+//        System.setSecurityManager(new DenySecurityManager());
 
         // Extract necessary information from the request
         List<String> inputList = executeCodeRequest.getInputList();
@@ -61,11 +66,11 @@ public class JavaNativeCodeSandbox implements CodeSandbox {
         String language = executeCodeRequest.getLanguage();
 
         // 0. Auth user code
-        FoundWord foundWord = WORD_TREE.matchWord(code);
-        if (foundWord != null) {
-            System.out.println("Found prohibited word: " + foundWord.getFoundWord());
-            return null;
-        }
+//        FoundWord foundWord = WORD_TREE.matchWord(code);
+//        if (foundWord != null) {
+//            System.out.println("Found prohibited word: " + foundWord.getFoundWord());
+//            return null;
+//        }
 
         // 1. Save user code to file
         String userDir = System.getProperty("user.dir");    // user.dir = xxx [it's name]
@@ -96,7 +101,7 @@ public class JavaNativeCodeSandbox implements CodeSandbox {
             StopWatch stopWatch = new StopWatch();
             // Command for Chinese and other language encoding
             // ("java -Xmx256m -Dfile.encoding=UTF-8 -cp %s Main %s", userCodeParentPath, inputArgs)
-            String executeCmd = String.format("java -Xmx%s -cp %s Main %s", MAX_MEMORY, userCodeParentPath, inputArgs);
+            String executeCmd = String.format("java -Xmx%s -cp %s;%s -Djava.security.manager=%s Main %s", MAX_MEMORY, userCodeParentPath, SECURITY_MANAGER_PATH, SECURITY_MANAGER_CLASS_NAME, inputArgs);
             try {
                 Process executeProcess = Runtime.getRuntime().exec(executeCmd);
                 new Thread(() -> {
