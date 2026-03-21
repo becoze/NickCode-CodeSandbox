@@ -2,9 +2,7 @@ package com.becoze.nickcodesandbox;
 
 import cn.hutool.core.date.StopWatch;
 import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.io.resource.ResourceUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.dfa.WordTree;
 import com.becoze.nickcodesandbox.model.ExecuteCodeRequest;
 import com.becoze.nickcodesandbox.model.ExecuteCodeResponse;
 import com.becoze.nickcodesandbox.model.JudgeInfo;
@@ -15,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
@@ -46,7 +43,7 @@ public abstract class JavaCodeSandboxTemplate implements CodeSandbox{
         System.out.println(compileFileExeMessage);
 
         // 3. Execute user code
-        List<ProcessExecuteMessage> executeMessagesList = executeCode(userCodeFile, inputList);
+        List<ProcessExecuteMessage> executeMessagesList = runFile(userCodeFile, inputList);
 
         // 4. Organize response data
         ExecuteCodeResponse executeCodeResponse = getExecuteCodeResponse(executeMessagesList);
@@ -105,7 +102,7 @@ public abstract class JavaCodeSandboxTemplate implements CodeSandbox{
      * @param inputList
      * @return
      */
-    public List<ProcessExecuteMessage> executeCode(File userCodeFile, List<String> inputList) {
+    public List<ProcessExecuteMessage> runFile(File userCodeFile, List<String> inputList) {
         String userCodeParentPath = userCodeFile.getParentFile().getAbsolutePath();
 
         List<ProcessExecuteMessage> executeMessageList = new ArrayList<>();
@@ -204,10 +201,4 @@ public abstract class JavaCodeSandboxTemplate implements CodeSandbox{
         executeCodeResponse.setJudgeInfo(new JudgeInfo());
         return executeCodeResponse;
     }
-
-
-
-
-
-
 }
