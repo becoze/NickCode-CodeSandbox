@@ -4,14 +4,11 @@ import cn.hutool.core.date.StopWatch;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.resource.ResourceUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.dfa.FoundWord;
 import cn.hutool.dfa.WordTree;
 import com.becoze.nickcodesandbox.model.ExecuteCodeRequest;
 import com.becoze.nickcodesandbox.model.ExecuteCodeResponse;
 import com.becoze.nickcodesandbox.model.JudgeInfo;
 import com.becoze.nickcodesandbox.model.ProcessExecuteMessage;
-import com.becoze.nickcodesandbox.security.DefaultSecurityManager;
-import com.becoze.nickcodesandbox.security.DenySecurityManager;
 import com.becoze.nickcodesandbox.utils.ProcessUtils;
 
 import java.io.File;
@@ -21,7 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-public class JavaNativeCodeSandbox implements CodeSandbox {
+public class JavaNativeCodeSandboxLegacy implements CodeSandbox {
 
     private static final String GLOBAL_CODE_DIR = "tempCode";
     private static final String GLOBAL_JAVA_CLASS_NAME = "Main.java";
@@ -39,7 +36,7 @@ public class JavaNativeCodeSandbox implements CodeSandbox {
     }
 
     public static void main(String[] args) {
-        JavaNativeCodeSandbox javaNativeCodeSandbox = new JavaNativeCodeSandbox();
+        JavaNativeCodeSandboxLegacy javaNativeCodeSandbox = new JavaNativeCodeSandboxLegacy();
         ExecuteCodeRequest executeCodeRequest = new ExecuteCodeRequest();
         executeCodeRequest.setInputList(Arrays.asList("1 2", "3 4"));
         String code = ResourceUtil.readStr("testResources/okCode/Main.java", StandardCharsets.UTF_8);
