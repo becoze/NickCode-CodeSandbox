@@ -2,12 +2,14 @@ package com.becoze.nickcodesandbox;
 
 import com.becoze.nickcodesandbox.model.ExecuteCodeRequest;
 import com.becoze.nickcodesandbox.model.ExecuteCodeResponse;
+import org.springframework.stereotype.Component;
 
 
 /**
  * JavaNativeCodeSandbox is a class that extends JavaCodeSandboxTemplate
  * and provides a native implementation for code execution in a sandboxed environment.
  */
+@Component
 public class JavaNativeCodeSandbox extends JavaCodeSandboxTemplate {
     /**
      * Executes the provided code within a sandboxed environment.
